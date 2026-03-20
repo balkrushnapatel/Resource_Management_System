@@ -1,0 +1,111 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String   @unique
+  password  String
+  role      Role     @default(USER)
+  createdAt DateTime @default(now())
+
+  bookings Booking[]
+}
+
+enum Role {
+  ADMIN
+  USER
+  APPROVER
+  MAINTENANCE
+}
+
+model Resource {
+  id          Int      @id @default(autoincrement())
+  name        String
+  type        String
+  building    String
+  floor       Int?
+  capacity    Int?
+  status      Status   @default(AVAILABLE)
+  description String?
+
+  facilities       Facility[]
+  cupboards        Cupboard[]
+  bookings         Booking[]
+  maintenanceTasks MaintenanceTask[]
+}
+
+enum Status {
+  AVAILABLE
+  OCCUPIED
+  MAINTENANCE
+}
+
+model Facility {
+  id         Int      @id @default(autoincrement())
+  name       String
+  detail     String?
+  resourceId Int?
+  resource   Resource? @relation(fields: [resourceId], references: [id], onDelete: Cascade)
+}
+
+model Cupboard {
+  id         Int      @id @default(autoincrement())
+  name       String
+  detail     String?
+  resourceId Int?
+  resource   Resource? @relation(fields: [resourceId], references: [id], onDelete: Cascade)
+}
+
+model Booking {
+  id         Int      @id @default(autoincrement())
+  userId     Int?
+  resourceId Int?
+  startTime  DateTime
+  endTime    DateTime
+  purpose    String?
+  status     BookingStatus @default(PENDING)
+  createdAt  DateTime @default(now())
+
+  user     User?     @relation(fields: [userId], references: [id])
+  resource Resource? @relation(fields: [resourceId], references: [id])
+}
+
+enum BookingStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  COMPLETED
+}
+
+model MaintenanceTask {
+  id            Int      @id @default(autoincrement())
+  resourceId    Int?
+  description   String
+  priority      Priority @default(MEDIUM)
+  status        TaskStatus @default(PENDING)
+  scheduledDate DateTime?
+  assignedTo    String?
+  createdAt     DateTime @default(now())
+
+  resource Resource? @relation(fields: [resourceId], references: [id])
+}
+
+enum Priority {
+  LOW
+  MEDIUM
+  HIGH
+}
+
+enum TaskStatus {
+  SCHEDULED
+  IN_PROGRESS
+  COMPLETED
+  PENDING
+}

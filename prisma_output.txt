@@ -1,0 +1,36 @@
+﻿node.exe : Environment 
+variables loaded from 
+.env
+At line:1 char:1
++ & "C:\Program 
+Files\nodejs/node.exe" 
+"C:\Program 
+Files\nodejs/node_mo 
+...
++ ~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~
+~~
+    + CategoryInfo     
+         : NotSpecifi  
+  ed: (Environment v   
+ ariables loaded fr    
+om .env:String) []    
+, RemoteException
+    + FullyQualifiedEr 
+   rorId : NativeComm  
+  andError
+ 
+Prisma schema loaded from prisma\schema.prisma
+Datasource "db": PostgreSQL database "postgres", schema "public" at "db.utamdpjmhadfyhmlndfy.supabase.co:5432"
+
+Error: P1001: Can't 
+reach database server 
+at `db.utamdpjmhadfyhml
+ndfy.supabase.co:5432`
+
+Please make sure your 
+database server is 
+running at `db.utamdpjm
+hadfyhmlndfy.supabase.c
+o:5432`.
